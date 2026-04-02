@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آيرون بولس إيليت | نادي النخبة الرياضي</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. الأساسيات والمتغيرات --- */
+        :root {
+            --neon-blue: #00d2ff;
+            --deep-blue: #004a99;
+            --electric-blue: #2979ff;
+            --dark-deep: #050a10;
+            --card-bg: #101820;
+            --white: #ffffff;
+            --gray-text: #b0b3b8;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--dark-deep); color: var(--white); overflow-x: hidden; }
+        
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--dark-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 5px; }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+        /* --- 2. الهيدر (Navbar) --- */
+        .header {
+            position: fixed; top: 0; width: 100%; z-index: 2000;
+            padding: 20px 0; transition: var(--transition);
+            background: rgba(5, 10, 16, 0.8); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 210, 255, 0.1);
+        }
+        .header.scrolled { padding: 10px 0; background: var(--dark-deep); border-bottom: 2px solid var(--neon-blue); }
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Oswald', sans-serif; font-size: 32px; font-weight: 700; color: var(--white); text-decoration: none; }
+        .logo span { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+        
+        .nav-menu { display: flex; list-style: none; gap: 35px; }
+        .nav-menu a { text-decoration: none; color: var(--white); font-weight: 700; font-size: 1.1rem; position: relative; }
+        .nav-menu a::after { content: ''; position: absolute; bottom: -5px; right: 0; width: 0; height: 2px; background: var(--neon-blue); transition: 0.3s; }
+        .nav-menu a:hover::after { width: 100%; }
+        .nav-menu a:hover { color: var(--neon-blue); }
+
+        .nav-cta { background: var(--neon-blue); color: var(--dark-deep); padding: 10px 25px; border-radius: 5px; font-weight: 900; text-decoration: none; transition: var(--transition); }
+        .nav-cta:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--neon-blue); }
+
+        /* --- 3. قسم الهيرو (Hero) --- */
+        .hero {
+            height: 100vh; position: relative; display: flex; align-items: center;
+            background: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover;
+            padding-top: 80px;
+        }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to left, rgba(5, 10, 16, 0.9), transparent); }
+        .hero-content { position: relative; z-index: 10; max-width: 800px; animation: fadeInUp 1s ease; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .hero-content h1 { font-family: 'Oswald', sans-serif; font-size: 6rem; line-height: 1; margin-bottom: 20px; text-transform: uppercase; }
+        .hero-content h1 span { -webkit-text-stroke: 2px var(--neon-blue); color: transparent; }
+        .hero-content p { font-size: 1.4rem; color: var(--gray-text); margin-bottom: 40px; border-right: 4px solid var(--neon-blue); padding-right: 20px; }
+
+        /* --- 4. العروض الترويجية (Offers) --- */
+        .offers-ticker { background: var(--neon-blue); color: var(--dark-deep); padding: 15px 0; overflow: hidden; white-space: nowrap; }
+        .ticker-text { display: inline-block; animation: ticker 20s linear infinite; font-weight: 900; font-size: 1.2rem; }
+        @keyframes ticker { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+
+        /* --- 5. حاسبة الـ BMI الاحترافية --- */
+        .section-padding { padding: 120px 0; }
+        .bmi-container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .bmi-text h2 { font-size: 3.5rem; margin-bottom: 20px; color: var(--neon-blue); }
+        .bmi-box { background: var(--card-bg); padding: 50px; border-radius: 20px; border: 1px solid rgba(0,210,255,0.1); }
+        .input-group { margin-bottom: 25px; }
+        .input-group label { display: block; margin-bottom: 10px; color: var(--gray-text); }
+        .input-group input { width: 100%; padding: 15px; background: #1a242d; border: 1px solid #333; color: #fff; border-radius: 8px; font-size: 1.2rem; }
+        .input-group input:focus { border-color: var(--neon-blue); outline: none; }
+        .btn-bmi { width: 100%; padding: 18px; background: var(--neon-blue); border: none; font-weight: 900; font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+        .btn-bmi:hover { letter-spacing: 2px; }
+
+        /* --- 6. البرامج التدريبية (Tabs) --- */
+        .programs-tabs { display: flex; justify-content: center; gap: 20px; margin-bottom: 50px; }
+        .tab-btn { padding: 12px 30px; background: transparent; border: 1px solid var(--neon-blue); color: var(--white); cursor: pointer; font-weight: 700; transition: 0.3s; }
+        .tab-btn.active { background: var(--neon-blue); color: var(--dark-deep); }
+        
+        .programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .program-card { 
+            background: var(--card-bg); border-radius: 15px; overflow: hidden; position: relative;
+            transition: var(--transition); border: 1px solid #222;
+        }
+        .program-card:hover { transform: translateY(-10px); border-color: var(--neon-blue); }
+        .program-img { height: 250px; background-size: cover; background-position: center; position: relative; }
+        .program-overlay { position: absolute; inset: 0; background: rgba(0, 74, 153, 0.4); }
+        .program-info { padding: 30px; }
+        .program-info h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .program-info p { color: var(--gray-text); margin-bottom: 20px; font-size: 0.95rem; }
+
+        /* --- 7. متجر المكملات (Store) --- */
+        .shop-section { background: #080c12; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { background: var(--card-bg); padding: 25px; border-radius: 15px; text-align: center; }
+        .product-card img { width: 100%; border-radius: 10px; margin-bottom: 20px; filter: grayscale(1); transition: 0.5s; }
+        .product-card:hover img { filter: grayscale(0); transform: scale(1.05); }
+        .product-card h4 { font-size: 1.4rem; margin-bottom: 10px; }
+        .product-price { color: var(--neon-blue); font-size: 1.8rem; font-weight: 900; margin-bottom: 20px; }
+        .add-cart { padding: 10px 20px; background: transparent; border: 2px solid var(--neon-blue); color: var(--neon-blue); font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .add-cart:hover { background: var(--neon-blue); color: var(--dark-deep); }
+
+        /* --- 8. الجدول الأسبوعي الفاخر --- */
+        .table-responsive { overflow-x: auto; margin-top: 50px; }
+        .elite-table { width: 100%; border-collapse: collapse; min-width: 900px; }
+        .elite-table th { background: var(--neon-blue); color: var(--dark-deep); padding: 25px; font-size: 1.2rem; }
+        .elite-table td { padding: 20px; background: rgba(255,255,255,0.02); border: 1px solid #222; text-align: center; }
+        .class-name { font-weight: 900; color: var(--white); display: block; }
+        .instructor { font-size: 0.8rem; color: var(--neon-blue); }
+
+        /* --- 9. باقات الاشتراك --- */
+        .pricing-section { position: relative; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .price-card { 
+            background: var(--card-bg); padding: 60px 40px; border-radius: 20px; 
+            text-align: center; position: relative; overflow: hidden; border: 1px solid #333;
+        }
+        .price-card.popular { border: 2px solid var(--neon-blue); transform: scale(1.05); z-index: 10; }
+        .badge { position: absolute; top: 20px; right: -30px; background: var(--neon-blue); color: #000; padding: 10px 40px; transform: rotate(45deg); font-weight: 900; }
+        .price-card h4 { font-size: 1.5rem; color: var(--gray-text); text-transform: uppercase; }
+        .price-val { font-size: 4.5rem; font-weight: 900; margin: 25px 0; color: var(--white); }
+        .price-val span { font-size: 1.2rem; }
+        .features-list { list-style: none; margin-bottom: 40px; text-align: right; }
+        .features-list li { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .features-list li i { color: var(--neon-blue); }
+
+        /* --- 10. الأسئلة الشائعة --- */
+        .faq-section { max-width: 900px; margin: 0 auto; }
+        .accordion-item { background: #161d26; margin-bottom: 15px; border-radius: 10px; overflow: hidden; }
+        .accordion-header { padding: 25px; cursor: pointer; display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: 0.5s ease-out; background: rgba(0,0,0,0.2); }
+        .accordion-content p { padding: 25px; color: var(--gray-text); line-height: 1.8; }
+        .accordion-item.active .accordion-content { max-height: 300px; }
+
+        /* --- 11. الفوتر الفخم --- */
+        footer { background: #050a10; padding: 100px 0 30px; border-top: 1px solid #222; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px; margin-bottom: 80px; }
+        .footer-logo h3 { font-family: 'Oswald', sans-serif; font-size: 30px; margin-bottom: 25px; color: var(--neon-blue); }
+        .footer-links h5 { font-size: 1.3rem; margin-bottom: 30px; position: relative; }
+        .footer-links h5::after { content: ''; position: absolute; bottom: -10px; right: 0; width: 40px; height: 3px; background: var(--neon-blue); }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a { text-decoration: none; color: var(--gray-text); transition: 0.3s; }
+        .footer-links a:hover { color: var(--neon-blue); padding-right: 10px; }
+        
+        .social-row { display: flex; gap: 20px; margin-top: 30px; }
+        .social-row a { width: 45px; height: 45px; background: #111; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--neon-blue); font-size: 20px; transition: 0.3s; }
+        .social-row a:hover { background: var(--neon-blue); color: #000; transform: translateY(-5px); }
+
+        .copyright { text-align: center; border-top: 1px solid #222; padding-top: 30px; color: #444; font-size: 0.9rem; }
+
+        /* --- 12. تأثيرات التجاوب (Mobile Responsive) --- */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 4rem; }
+            .bmi-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-menu { display: none; }
+        }
+        @media (max-width: 600px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="navbar">
+        <div class="container nav-flex">
+            <a href="#" class="logo">IRON<span>PULSE</span></a>
+            <ul class="nav-menu">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#programs">البرامج</a></li>
+                <li><a href="#shop">المتجر</a></li>
+                <li><a href="#pricing">الباقات</a></li>
+                <li><a href="#faq">الأسئلة</a></li>
+            </ul>
+            <a href="#pricing" class="nav-cta">اشترك الآن</a>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>BE THE <span>ELITE</span><br>VERSION</h1>
+            <p>نحن لا نقدم مجرد جيم رياضي، بل نصمم أسلوب حياة متكامل لنخبة الرياضيين الذين يبحثون عن القمة.</p>
+            <div style="display: flex; gap: 20px;">
+                <a href="#programs" class="nav-cta" style="padding: 15px 40px;">اكتشف برامجنا</a>
+                <a href="#bmi" style="color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; font-weight: 700;">
+                    <i class="fas fa-play-circle" style="font-size: 40px; color: var(--neon-blue);"></i> احسب لياقتك
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="offers-ticker">
+        <div class="ticker-text">
+            🌟 عرض الـ VIP: خصم 40% على الاشتراكات السنوية + برنامج غذائي مجاني 🌟 اشتراك العائلة متاح الآن بخصم خاص 🌟 انضم لأكبر مجتمع رياضي في المنطقة 🌟
+        </div>
+    </div>
+
+    <section class="section-padding container" id="bmi">
+        <div class="bmi-container">
+            <div class="bmi-text">
+                <h2>اعرف ميزانك<br>الحقيقي</h2>
+                <p>مؤشر كتلة الجسم هو الخطوة الأولى لتحديد هدفك التدريبي، سواء كنت تسعى لزيادة الكتلة العضلية أو إنقاص الوزن.</p>
+                <div style="display: flex; gap: 40px; margin-top: 40px;">
+                    <div><h4 style="color: var(--neon-blue); font-size: 2rem;">+2500</h4><p>عضو نشط</p></div>
+                    <div><h4 style="color: var(--neon-blue); font-size: 2rem;">+50</h4><p>مدرب دولي</p></div>
+                </div>
+            </div>
+            <div class="bmi-box">
+                <div class="input-group">
+                    <label>الوزن الحالي (كجم)</label>
+                    <input type="number" id="weight" placeholder="مثال: 75">
+                </div>
+                <div class="input-group">
+                    <label>الطول الحالي (سم)</label>
+                    <input type="number" id="height" placeholder="مثال: 180">
+                </div>
+                <button class="btn-bmi" onclick="calculateBMI()">حساب النتيجة</button>
+                <div id="bmi-result" style="margin-top: 30px; text-align: center; font-size: 1.4rem;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="programs" style="background: #080c12;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-size: 3rem; font-family: 'Oswald', sans-serif;">برامجنا <span>التخصصية</span></h2>
+                <p style="color: var(--gray-text);">مناهج تدريبية صممت بعناية لتناسب كافة المستويات</p>
+            </div>
+            
+            <div class="programs-tabs">
+                <button class="tab-btn active" onclick="filterPrograms('all')">الكل</button>
+                <button class="tab-btn" onclick="filterPrograms('muscle')">بناء عضلات</button>
+                <button class="tab-btn" onclick="filterPrograms('cardio')">تخسيس</button>
+                <button class="tab-btn" onclick="filterPrograms('power')">قوة بدنية</button>
+            </div>
+
+            <div class="programs-grid" id="programGrid">
+                <div class="program-card" data-cat="power">
+                    <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80');">
+                        <div class="program-overlay"></div>
+                    </div>
+                    <div class="program-info">
+                        <h3>قوة الجبابرة</h3>
+                        <p>برنامج مكثف مخصص لزيادة القوة القصوى والتحمل البدني العالي باستخدام أوزان حرة.</p>
+                        <a href="#" style="color: var(--neon-blue); text-decoration: none; font-weight: 900;">التفاصيل ←</a>
+                    </div>
+                </div>
+                <div class="program-card" data-cat="muscle">
+                    <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1583454110551-21f2fa20019b?auto=format&fit=crop&w=600&q=80');">
+                        <div class="program-overlay"></div>
+                    </div>
+                    <div class="program-info">
+                        <h3>تضخيم النخبة</h3>
+                        <p>ركز على عزل العضلات وبناء كتلة ضخمة ومنسقة من خلال جدول احترافي مدروس.</p>
+                        <a href="#" style="color: var(--neon-blue); text-decoration: none; font-weight: 900;">التفاصيل ←</a>
+                    </div>
+                </div>
+                <div class="program-card" data-cat="cardio">
+                    <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1518611012118-2969c6a2c7a7?auto=format&fit=crop&w=600&q=80');">
+                        <div class="program-overlay"></div>
+                    </div>
+                    <div class="program-info">
+                        <h3>حرق الدهون</h3>
+                        <p>تمارين كارديو و HIIT سريعة الوتيرة تضمن لك خسارة الوزن في وقت قياسي.</p>
+                        <a href="#" style="color: var(--neon-blue); text-decoration: none; font-weight: 900;">التفاصيل ←</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding container" id="shop">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px;">
+            <div>
+                <h2 style="font-size: 3rem;">متجر <span>النخبة</span></h2>
+                <p style="color: var(--gray-text);">أجود أنواع المكملات الغذائية لدعم أدائك البدني</p>
+            </div>
+            <div style="font-size: 1.5rem; border: 1px solid var(--neon-blue); padding: 10px 20px; border-radius: 10px;">
+                <i class="fas fa-shopping-cart"></i> السلة: <span id="cartCount" style="color: var(--neon-blue);">0</span>
+            </div>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1593095191850-2a7633990ef2?auto=format&fit=crop&w=400&q=80" alt="Protein">
+                <h4>واي بروتين معزول</h4>
+                <div class="product-price">299 <span>رس</span></div>
+                <button class="add-cart" onclick="addToCart()">إضافة للسلة</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1579722820308-d74e571900a9?auto=format&fit=crop&w=400&q=80" alt="Creatine">
+                <h4>كرياتين مونوهيدرات</h4>
+                <div class="product-price">150 <span>رس</span></div>
+                <button class="add-cart" onclick="addToCart()">إضافة للسلة</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1552196564-972d4638006a?auto=format&fit=crop&w=400&q=80" alt="Preworkout">
+                <h4>باور ماكس (Pre-Workout)</h4>
+                <div class="product-price">180 <span>رس</span></div>
+                <button class="add-cart" onclick="addToCart()">إضافة للسلة</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #050a10;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px; font-size: 2.5rem;">الجدول الزمني <span>للحصص الجماعية</span></h2>
+            <div class="table-responsive">
+                <table class="elite-table">
+                    <thead>
+                        <tr>
+                            <th>الوقت</th>
+                            <th>الأحد</th>
+                            <th>الاثنين</th>
+                            <th>الثلاثاء</th>
+                            <th>الأربعاء</th>
+                            <th>الخميس</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>07:00 ص</td>
+                            <td><span class="class-name">كيك بوكسينغ</span> <span class="instructor">كابتن علي</span></td>
+                            <td>---</td>
+                            <td><span class="class-name">كيك بوكسينغ</span> <span class="instructor">كابتن علي</span></td>
+                            <td>---</td>
+                            <td><span class="class-name">يوغا طاقة</span> <span class="instructor">سارة أحمد</span></td>
+                        </tr>
+                        <tr>
+                            <td>05:00 م</td>
+                            <td>---</td>
+                            <td><span class="class-name">كروس فيت</span> <span class="instructor">كابتن سامر</span></td>
+                            <td>---</td>
+                            <td><span class="class-name">كروس فيت</span> <span class="instructor">كابتن سامر</span></td>
+                            <td>---</td>
+                        </tr>
+                        <tr>
+                            <td>08:00 م</td>
+                            <td><span class="class-name">رفع أثقال</span> <span class="instructor">كابتن فهد</span></td>
+                            <td><span class="class-name">تحدي HIIT</span> <span class="instructor">كابتن رامي</span></td>
+                            <td><span class="class-name">رفع أثقال</span> <span class="instructor">كابتن فهد</span></td>
+                            <td><span class="class-name">تحدي HIIT</span> <span class="instructor">كابتن رامي</span></td>
+                            <td><span class="class-name">جمباز</span> <span class="instructor">كابتن يوسف</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding container" id="pricing">
+        <div style="text-align: center; margin-bottom: 80px;">
+            <h2 style="font-size: 3rem;">اختر <span>باقة عضويتك</span></h2>
+            <p>حلول اشتراك مرنة تناسب التزامك وأهدافك</p>
+        </div>
+        
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h4>الأساسية</h4>
+                <div class="price-val">199<span>/رس</span></div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> دخول الجيم (8 ص - 4 م)</li>
+                    <li><i class="fas fa-check"></i> استخدام كافة الأجهزة</li>
+                    <li><i class="fas fa-check"></i> خزانة يومية</li>
+                    <li style="opacity: 0.3;"><i class="fas fa-times"></i> حصص جماعية</li>
+                    <li style="opacity: 0.3;"><i class="fas fa-times"></i> مدرب خاص</li>
+                </ul>
+                <button class="btn-bmi">اشترك الآن</button>
+            </div>
+            <div class="price-card popular">
+                <div class="badge">الأكثر طلباً</div>
+                <h4>الاحترافية</h4>
+                <div class="price-val">399<span>/رس</span></div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> دخول 24/7 غير محدود</li>
+                    <li><i class="fas fa-check"></i> دخول كافة الحصص الجماعية</li>
+                    <li><i class="fas fa-check"></i> جلسة تقييم بدني شهرياً</li>
+                    <li><i class="fas fa-check"></i> خصم 10% على المتجر</li>
+                    <li style="opacity: 0.3;"><i class="fas fa-times"></i> مدرب خاص دائم</li>
+                </ul>
+                <button class="btn-bmi" style="background: #fff; color: #000;">اشترك الآن</button>
+            </div>
+            <div class="price-card">
+                <h4>نخبة النخبة</h4>
+                <div class="price-val">899<span>/رس</span></div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> مدرب خاص (12 جلسة/شهر)</li>
+                    <li><i class="fas fa-check"></i> برنامج غذائي ومكملات</li>
+                    <li><i class="fas fa-check"></i> دخول الساونا والمساج</li>
+                    <li><i class="fas fa-check"></i> خدمة غسيل الملابس الرياضية</li>
+                    <li><i class="fas fa-check"></i> موقف سيارة VIP</li>
+                </ul>
+                <button class="btn-bmi">اشترك الآن</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding container" id="faq">
+        <h2 style="text-align: center; margin-bottom: 50px; font-size: 2.5rem;">لديك استفسار؟</h2>
+        <div class="faq-section">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleFaq(this)">ما هي أوقات عمل النادي؟ <i class="fas fa-plus"></i></div>
+                <div class="accordion-content">
+                    <p>نحن نعمل على مدار الساعة (24/7) لمشتركي الباقات الاحترافية ونخبة النخبة، أما الباقة الأساسية فلها أوقات محددة من 8 صباحاً حتى 4 مساءً.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleFaq(this)">هل يتوفر مدربين ومدربات؟ <i class="fas fa-plus"></i></div>
+                <div class="accordion-content">
+                    <p>نعم، لدينا طاقم تدريبي متكامل من الجنسين حاصلين على شهادات دولية معتمدة (NASM & ISSA) لمساعدتك في الوصول لهدفك.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleFaq(this)">هل يمكنني تجميد اشتراكي؟ <i class="fas fa-plus"></i></div>
+                <div class="accordion-content">
+                    <p>بالتأكيد، يمكنك تجميد الاشتراك لمدة تصل إلى 30 يوماً في السنة للاشتراكات السنوية، و10 أيام للاشتراكات الربع سنوية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h3>IRON<span>PULSE</span></h3>
+                <p>نحن الريادة في عالم اللياقة البدنية. هدفنا تمكينك من تخطي حدودك البدنية والذهنية من خلال بيئة تدريبية استثنائية وأحدث التكنولوجيات الرياضية.</p>
+                <div class="social-row">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h5>روابط سريعة</h5>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#programs">البرامج</a></li>
+                    <li><a href="#pricing">الباقات</a></li>
+                    <li><a href="#shop">المتجر</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h5>الدعم</h5>
+                <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h5>موقعنا</h5>
+                <p style="color: var(--gray-text); line-height: 1.8;">
+                    حي الياسمين، طريق الملك عبدالعزيز<br>
+                    الرياض، المملكة العربية السعودية<br><br>
+                    هاتف: 920001234<br>
+                    بريد: info@ironpulse.com
+                </p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>جميع الحقوق محفوظة © 2026 | تم التصميم والتطوير بواسطة مبرمج أسطوري</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. تغيير هيدر عند النزول
+        window.onscroll = function() {
+            const nav = document.getElementById('navbar');
+            if (window.pageYOffset > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        };
+
+        // 2. حاسبة BMI
+        function calculateBMI() {
+            const w = document.getElementById('weight').value;
+            const h = document.getElementById('height').value / 100;
+            const resDiv = document.getElementById('bmi-result');
+            
+            if(w > 0 && h > 0) {
+                const bmi = (w / (h * h)).toFixed(1);
+                let color = "#00d2ff";
+                let text = "";
+                
+                if(bmi < 18.5) text = "نحافة مفرطة";
+                else if(bmi < 25) { text = "وزن مثالي"; color = "#00ff88"; }
+                else if(bmi < 30) { text = "وزن زائد"; color = "#ffcc00"; }
+                else { text = "سمنة"; color = "#ff4444"; }
+                
+                resDiv.innerHTML = `مؤشر كتلة جسمك: <span style="color:${color}">${bmi}</span><br>الحالة: <span style="color:${color}">${text}</span>`;
+            } else {
+                resDiv.innerHTML = "يرجى إدخال قيم صحيحة";
+            }
+        }
+
+        // 3. فلترة البرامج
+        function filterPrograms(category) {
+            const cards = document.querySelectorAll('.program-card');
+            const btns = document.querySelectorAll('.tab-btn');
+            
+            btns.forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if(category === 'all' || card.getAttribute('data-cat') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 4. الأسئلة الشائعة
+        function toggleFaq(header) {
+            const item = header.parentElement;
+            const icon = header.querySelector('i');
+            
+            item.classList.toggle('active');
+            if(item.classList.contains('active')) {
+                icon.classList.replace('fa-plus', 'fa-minus');
+            } else {
+                icon.classList.replace('fa-minus', 'fa-plus');
+            }
+        }
+
+        // 5. عداد السلة (وهمي)
+        let count = 0;
+        function addToCart() {
+            count++;
+            document.getElementById('cartCount').innerText = count;
+            alert("تمت إضافة المنتج بنجاح!");
+        }
+    </script>
+</body>
+</html>
